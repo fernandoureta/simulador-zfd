@@ -107,17 +107,17 @@ ZFD = (LISA categoria == "HH")  AND  (IDH > 0)
 ```
 
 **LISA HH** (High-High): zona con IDS alto rodeada de zonas con IDS alto → clúster de vulnerabilidad espacialmente concentrado.  
-**Moran's I = 0,3776 (p = 0,001)**: la autocorrelación no es aleatoria.  
-Parámetros LISA: contigüidad Queen orden 2, 999 permutaciones, p < 0,05.
+**Moran's I = 0,4425 (p = 0,001)**: la autocorrelación no es aleatoria.  
+Parámetros LISA: contigüidad Queen acumulada hasta orden 2 (contiguas + vecinas de estas), 999 permutaciones, p < 0,05.
 
 ### Dos subtipos
 
 | Tipo | N zonas | Habitantes | % Gran Santiago | Causa |
 |---|---|---|---|---|
-| **ZFD-A** | 201 | 794.064 | 12,9% | Exclusión periférica: crecimiento urbano no compensado por la red pública |
-| **ZFD-B** | 109 | 384.408 | — | Sustitución privada: el sistema público está ausente porque la población usa ISAPRE (Las Condes, Vitacura, Providencia, Ñuñoa, Lo Barnechea, La Reina) |
+| **ZFD-A** | 260 | 1.004.604 | 16,4% | Exclusión periférica: crecimiento urbano no compensado por la red pública |
+| **ZFD-B** | 123 | 421.379 | 6,9% | Sustitución privada: el sistema público está ausente porque la población usa ISAPRE (Las Condes, Vitacura, Providencia, Ñuñoa, Lo Barnechea, La Reina) |
 
-**Total ZFD (A+B):** 310 zonas · **1.178.472 personas** (19,2% del Gran Santiago)
+**Total ZFD (A+B):** 383 zonas · **1.425.983 personas** (23,2% de la población del Gran Santiago)
 
 ---
 
@@ -128,20 +128,20 @@ Parámetros LISA: contigüidad Queen orden 2, 999 permutaciones, p < 0,05.
 | Zonas censales analizadas | **1.636** |
 | Comunas | **34** |
 | Población Gran Santiago | **6.134.685** hab. |
-| Zonas ZFD-A | **201** (794.064 hab., 12,9%) |
-| Zonas ZFD-B | **109** (384.408 hab.) |
-| Zonas LL (acceso adecuado) | **402** |
-| Zonas sin patrón (NS) | **924** |
-| Zonas LISA HH totales | **315** |
-| % zonas HH con IDH > 0 | **98,4%** (310/315) |
+| Zonas ZFD-A | **260** (1.004.604 hab., 16,4%) |
+| Zonas ZFD-B | **123** (421.379 hab., 6,9%) |
+| Zonas LL (acceso adecuado) | **457** |
+| Zonas restantes (NS, HL, LH y HH sin falla) | **796** |
+| Zonas LISA HH totales | **388** |
+| % zonas HH con IDH > 0 | **98,7%** (383/388) |
 | Correlación IDS–IFO | **r = −0,491** (p < 0,001) |
-| Moran's I | **0,3776** (p = 0,001) |
+| Moran's I | **0,4425** (p = 0,001) |
 | IDH medio en HH | **+0,173** |
-| IDH medio en LL | **−0,139** |
+| IDH medio en LL | **−0,136** |
 | Coeficientes OLS | β₀ = 0,9640 · β₁ = −1,0213 |
-| Clústeres ZFD | **23** (top 3 = 64% de la población ZFD) |
-| Maipú (mayor ZFD) | 81 zonas ZFD-A · 311.726 personas |
-| Establecimientos incluidos | ~534 públicos Gran Santiago |
+| Clústeres ZFD | **13** (top 3 = 63,7% de la población ZFD) |
+| Maipú (mayor ZFD) | 86 zonas ZFD-A · 327.451 personas |
+| Establecimientos incluidos | 361 públicos en el 2SFCA (26 hospitales, 236 de atención primaria, 99 de urgencia) |
 
 ---
 
@@ -177,7 +177,7 @@ R: El modelo OLS es un instrumento de residualización, no de predicción. Usamo
 
 ---
 
-**P3: "Moran's I = 0,3776. ¿Es alto o bajo? ¿Cómo lo interpretan?"**
+**P3: "Moran's I = 0,4425. ¿Es alto o bajo? ¿Cómo lo interpretan?"**
 
 R: En ciencias sociales con datos urbanos, Moran's I entre 0,3–0,5 es moderado-alto. La escala va de −1 (dispersión perfecta) a +1 (concentración perfecta). El valor de 0 indicaría distribución aleatoria. Con p = 0,001 en 999 permutaciones, la probabilidad de obtener ese I por azar es 0,1%. La conclusión es robusta: la exclusión forma clústeres espaciales no aleatorios.
 
@@ -191,7 +191,7 @@ R: Tienen la misma señal IFO alta (poco acceso público) y misma señal IDH > 0
 
 **P5: "¿Por qué usaron distancia euclidiana y no red vial?"**
 
-R: La literatura 2SFCA valida distancia euclidiana en contextos urbanos densos (Wood et al., 2023; Contreras et al., 2020). En el Gran Santiago, la red vial es densa y relativamente homogénea en áreas residenciales, por lo que la distancia euclidiana aproxima bien la accesibilidad real. Además, el ruteo por red vial requiere datos de tiempos de viaje actualizados que no estaban disponibles para todas las zonas. Es una limitación declarada en el poster.
+R: En áreas metropolitanas la distancia euclidiana se correlaciona fuertemente con la distancia por red vial (r > 0,95), aunque pierde precisión en la periferia (Apparicio et al., 2008). Por eso la declaramos como limitación, sobre todo para las ZFD-A, que son periféricas. Además, el ruteo por red vial requiere datos de tiempos de viaje actualizados que no estaban disponibles para todas las zonas. Es una limitación declarada en el poster.
 
 ---
 
@@ -203,26 +203,26 @@ R: **Capacidad instalada, no utilización real.** Esto es una limitación explí
 
 **P7: "¿Cómo calcularon el numerador Sj del 2SFCA para hospitales y para primaria?"**
 
-R (hospitales): Usamos camas disponibles del REM20 (DEIS), que registra camas ocupadas y disponibles por servicio.  
-R (primaria/urgencia): Como no hay un equivalente a camas, usamos el inverso de la actividad bruta: `1/(actividad_bruta + 1)`. A mayor actividad, menor "capacidad libre disponible". Los datos vienen de las Series A y P del DEIS 2024.
+R (hospitales): Camas libres del REM20 (DEIS): promedio de camas disponibles × (1 − índice ocupacional / 100).  
+R (primaria/urgencia): Población bajo control (Serie P) para atención primaria y producción total (Serie A) para urgencia, usadas directamente como aproximación del tamaño del establecimiento. La saturación la incorpora el propio 2SFCA al dividir por la población que compite. (El inverso `1/(actividad+1)` era del IFO v1, ya no se usa).
 
 ---
 
 **P8: "¿Validaron el modelo contra algún dato externo como morbimortalidad o listas de espera?"**
 
-R: No en esta versión. La validación externa con datos de morbimortalidad, egresos hospitalarios o listas de espera por establecimiento es el paso siguiente del proyecto. El modelo actual predice accesibilidad potencial — un proxy validado en la literatura para detectar inequidades de acceso. Que el 98,4% de los clústeres LISA HH presenten IDH > 0 es consistencia interna fuerte, pero no reemplaza la validación con outcomes de salud.
+R: No en esta versión. La validación externa con datos de morbimortalidad, egresos hospitalarios o listas de espera por establecimiento es el paso siguiente del proyecto. El modelo actual predice accesibilidad potencial — un proxy validado en la literatura para detectar inequidades de acceso. Que el 98,7% de las zonas LISA HH presenten IDH > 0 es consistencia interna fuerte, pero no reemplaza la validación con outcomes de salud.
 
 ---
 
 **P9: "¿Por qué Maipú concentra tanto ZFD-A?"**
 
-R: Maipú es una de las comunas con mayor crecimiento demográfico del Gran Santiago en las últimas dos décadas. La red pública (CESFAM, hospitales) se planificó para una población menor y no se amplió proporcionalmente. El resultado es el déficit de oferta relativa más grande de la región: 81 zonas ZFD-A, 311.726 personas. Es el ejemplo más claro de que el crecimiento urbano no fue compensado por la red pública.
+R: Maipú es una de las comunas con mayor crecimiento demográfico del Gran Santiago en las últimas dos décadas. La red pública (CESFAM, hospitales) se planificó para una población menor y no se amplió proporcionalmente. El resultado es el déficit de oferta relativa más grande de la región: 86 zonas ZFD-A, 327.451 personas. Es el ejemplo más claro de que el crecimiento urbano no fue compensado por la red pública.
 
 ---
 
 **P10: "El simulador asume que un nuevo CESFAM reduce IFO en radio lineal. ¿Eso está calibrado empíricamente?"**
 
-R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2SFCA produce al agregar un establecimiento primario en el centroide de una zona ZFD-A típica. El decay lineal `ΔIFO = 0.10 × max(0, 1 − dist/radio)` modela que el impacto decae con la distancia hasta cero en el borde del radio. No es una predicción operacional: es una proyección de accesibilidad bajo supuestos declarados (sin redistribución de inscripciones, capacidad promedio de red pública).
+R: No. El simulador no recalcula el 2SFCA: `reduccion_max = 0.10` (CESFAM), 0.15 (hospital) y 0.08 (SAPU/SAR) son valores fijados por criterio, no estimados empíricamente. El decay lineal `ΔIFO = 0.10 × max(0, 1 − dist/radio)` modela que el impacto decae con la distancia hasta cero en el borde del radio. No es una predicción operacional: es una proyección de accesibilidad bajo supuestos declarados (sin redistribución de inscripciones, capacidad promedio de red pública).
 
 ---
 
@@ -230,7 +230,7 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 
 1. **El IDH como residuo OLS es elegante:** No inventaron un umbral arbitrario. Usaron la propia tendencia del sistema para definir quién está por debajo de lo que el sistema mismo predice. Eso hace la definición de ZFD internamente consistente.
 
-2. **El 98,4% de zonas HH con IDH > 0 es empíricamente poderoso:** Casi no hay excepciones. Si la correlación fuera espuria, esperarías ~50% de las zonas HH con IDH > 0. Tener 310/315 implica que la autocorrelación espacial y el desacoplamiento homeostático están capturando el mismo fenómeno desde dos ángulos independientes.
+2. **El 98,7% de zonas HH con IDH > 0 es empíricamente poderoso:** Casi no hay excepciones. Si la correlación fuera espuria, esperarías ~50% de las zonas HH con IDH > 0. Tener 383/388 implica que la autocorrelación espacial y el desacoplamiento homeostático están capturando el mismo fenómeno desde dos ángulos independientes.
 
 3. **El modelo sabe sus límites (ZFD-B):** La distinción ZFD-A / ZFD-B demuestra que el modelo entiende su propia frontera. Recomendar un CESFAM en Las Condes sería un error de política — el modelo no lo hace porque lo excluye al clasificarlo como sustitución privada, no como exclusión periférica.
 
@@ -238,9 +238,9 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 
 ## 7. Los 3 puntos más vulnerables — prepárense para defenderlos
 
-1. **Datos de oferta desactualizados o imprecisos:** Los datos de capacidad (camas, actividad bruta) son de 2024 pero pueden tener inconsistencias entre establecimientos. Si preguntan, reconózcanlo: "usamos los mejores datos públicos disponibles; la cobertura fue 515/534 establecimientos (96,4%); los 19 sin dato recibieron la mediana de su tipo."
+1. **Datos de oferta desactualizados o imprecisos:** Los datos de capacidad (camas, actividad bruta) son de 2024 pero pueden tener inconsistencias entre establecimientos. Si preguntan, reconózcanlo: "usamos los mejores datos públicos disponibles; de los 361 establecimientos del 2SFCA, 351 tienen dato directo (97,2%); los 10 restantes recibieron la mediana de su tipo."
 
-2. **Distancia euclidiana vs. red vial:** Si preguntan, no lo nieguen — es una limitación real. Pero tengan la justificación lista: la literatura lo valida en contextos urbanos densos, y el error sistemático en Gran Santiago es bajo porque la grilla urbana es relativamente regular.
+2. **Distancia euclidiana vs. red vial:** Si preguntan, no lo nieguen — es una limitación real. Pero tengan la justificación lista: en áreas metropolitanas se correlaciona sobre 0,95 con la distancia por red vial (Apparicio et al., 2008), aunque es menos precisa en la periferia.
 
 3. **IFO mide capacidad, no uso:** Si un evaluador dice "¿cómo saben que esa gente realmente tiene problemas para acceder?", respondan: "el modelo captura la barrera estructural (oferta instalada), no la experiencia subjetiva. Es una metodología estándar en geografía de la salud. La validación con datos de uso real es el paso siguiente."
 
@@ -253,11 +253,11 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 2. Ir a "SIMULADOR"
 3. Seleccionar: Comuna = Maipú (default)
    Tipo = CESFAM (primaria, radio 1.5 km)
-4. Mostrar métricas: 81 zonas ZFD-A en radio, X rescatadas
+4. Mostrar métricas: zonas ZFD-A en radio (Maipú tiene 86 en total), X rescatadas
 5. Tab "Situación actual" → mapa rojo (exclusión concentrada)
 6. Tab "Con intervención" → zonas rescatadas en verde
 7. Cambiar a Hospital, radio 5 km → impacto mayor
-8. Cambiar a Puente Alto → 36 ZFD, segundo foco más afectado
+8. Cambiar a Puente Alto → 49 ZFD-A, segundo foco más afectado
 ```
 
 **Punto clave para el evaluador:** "El simulador no predice qué pasará — proyecta el efecto potencial de accesibilidad bajo supuestos declarados. El valor está en identificar *dónde* colocar un establecimiento tendría mayor impacto, no en cuantificar exactamente cuánto."
@@ -271,18 +271,18 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 - **Datos:** GeoParquet (geometrías simplificadas ~44 m de precisión)
 - **Mapas:** Folium (CartoDB DarkMatter), GeoJson por tipo
 - **Simulador:** distance-decay lineal sobre GeoDataFrame en memoria
-- **Análisis espacial:** GeoPandas, PySAL (LISA), scipy, statsmodels (OLS)
+- **Análisis espacial (pipeline, fuera de la app):** GeoPandas, libpysal + esda (LISA), SciPy (OLS)
 - **Repo:** github.com/fernandoureta/simulador-zfd
 
 ---
 
 ## 10. Frases para recordar (elevator pitch)
 
-> *"Encontramos que el 19,2% del Gran Santiago vive en zonas donde el sistema de salud pública falla exactamente donde más se necesita. No es un accidente — es un patrón espacialmente sistemático que los datos confirman con Moran's I de 0,38 y una correlación de −0,49 entre vulnerabilidad y acceso."*
+> *"Encontramos que el 23,2% de la población del Gran Santiago vive en zonas donde el sistema de salud pública falla exactamente donde más se necesita. No es un accidente — es un patrón espacialmente sistemático que los datos confirman con Moran's I de 0,44 y una correlación de −0,49 entre vulnerabilidad y acceso."*
 
 > *"Una zona de falla doble no es solo pobre: es una zona donde el sistema entrega menos acceso del que su propia tendencia predice. Es una falla sobre la falla."*
 
-> *"Maipú tiene 81 de estas zonas. 311.000 personas. Un CESFAM nuevo en el centroide más afectado cubre aproximadamente [X] zonas según el simulador."*
+> *"Maipú tiene 86 de estas zonas. 327.000 personas. Un CESFAM nuevo en el centroide más afectado cubre aproximadamente [X] zonas según el simulador."*
 
 ---
 
@@ -297,8 +297,8 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 | **IPSS v2** | Índice de Posición en el Sistema de Salud. Producto IDS × IFO: presión compuesta alta solo cuando ambas dimensiones fallan. |
 | **IDH** | Índice de Desacoplamiento Homeostático. Residuo de la regresión OLS (IFO_real − IFO_esperado). Positivo = el sistema entrega menos de lo que predice su propia tendencia. |
 | **ZFD** | Zona de Falla Doble. Zona censal donde coinciden clúster LISA HH e IDH > 0. |
-| **ZFD-A** | Subtipo de ZFD en comunas periféricas. Exclusión por crecimiento urbano no compensado. 201 zonas, 794.064 hab. |
-| **ZFD-B** | Subtipo de ZFD en comunas de alto ingreso. El sistema público está ausente porque la población usa ISAPRE. 109 zonas, 384.408 hab. |
+| **ZFD-A** | Subtipo de ZFD en comunas periféricas. Exclusión por crecimiento urbano no compensado. 260 zonas, 1.004.604 hab. |
+| **ZFD-B** | Subtipo de ZFD en comunas de alto ingreso. El sistema público está ausente porque la población usa ISAPRE. 123 zonas, 421.379 hab. |
 | **LISA** | Local Indicators of Spatial Association. Estadístico que detecta clústeres espaciales locales (zonas similares rodeadas de zonas similares). |
 | **HH** | High-High en LISA. Zona con IDS alto rodeada de vecinos con IDS alto — clúster de vulnerabilidad concentrada. |
 | **LL** | Low-Low en LISA. Zona con IDS bajo rodeada de vecinos con IDS bajo — clúster de acceso adecuado. |
@@ -306,14 +306,14 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 | **OLS** | Mínimos Cuadrados Ordinarios (Ordinary Least Squares). Regresión lineal que busca la recta que mejor ajusta la nube de puntos. Aquí se usa para predecir IFO a partir de IDS y obtener el residuo (IDH). |
 | **R²** | Coeficiente de determinación. Proporción de la varianza de la variable dependiente explicada por el modelo. R² = 0,241 significa que el modelo OLS explica el 24,1% de la varianza de IFO. |
 | **r** | Correlación de Pearson. Mide la fuerza y dirección de la relación lineal entre dos variables. Va de −1 a +1. r = −0,491 indica correlación negativa moderada-alta. |
-| **Moran's I** | Estadístico global de autocorrelación espacial. Va de −1 (dispersión) a +1 (concentración). 0 = distribución aleatoria. I = 0,3776 indica clusterización moderada-alta. |
+| **Moran's I** | Estadístico global de autocorrelación espacial. Va de −1 (dispersión) a +1 (concentración). 0 = distribución aleatoria. I = 0,4425 indica clusterización moderada-alta. |
 | **p-valor** | Probabilidad de obtener el resultado observado si la hipótesis nula fuera verdadera. p = 0,001 significa que hay 0,1% de probabilidad de que el patrón se deba al azar. |
 | **β₀, β₁** | Coeficientes de la regresión OLS. β₀ = 0,9640 (intercepto); β₁ = −1,0213 (pendiente). Indican que por cada unidad de aumento en IDS, IFO esperado baja 1,0213 puntos. |
 | **B0, B1** | Mismos coeficientes OLS escritos en código. Nunca se recalculan en la app — están "congelados" en los valores calibrados con las 1.636 zonas. |
 | **decay** | Decaimiento con la distancia (distance-decay). En el simulador: la reducción de IFO es máxima en el centro del radio y cae a cero en el borde. |
 | **radio** | Radio de captación de un establecimiento. La distancia máxima desde la cual una zona "ve" a ese establecimiento en el cálculo 2SFCA. |
 | **red_max / reduccion_max** | Reducción máxima de IFO que produce un nuevo establecimiento a distancia cero. CESFAM: 0,10; Hospital: 0,15; SAPU: 0,08. |
-| **comp_zfd** | Componente conexa ZFD. Número de clúster al que pertenece la zona (clústeres contiguos de zonas ZFD). Hay 23 en total. |
+| **comp_zfd** | Componente conexa ZFD. Número de clúster al que pertenece la zona (clústeres contiguos de zonas ZFD). Hay 13 en total. |
 
 ---
 
@@ -329,7 +329,7 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 | **Desacoplamiento** | Ruptura de la relación esperada entre dos variables. IDH positivo indica que la oferta (IFO) se "desacopló" de la vulnerabilidad (IDS): el sistema debería dar más acceso donde hay más vulnerabilidad, y no lo hace. |
 | **Residuo** | Diferencia entre el valor real de una variable y el valor que predice el modelo de regresión. IDH es el residuo de la OLS: qué tanto se aleja el IFO real de la línea de tendencia. |
 | **Percentil / min-max** | Formas de normalizar una variable a una escala común [0,1]. Min-max: (valor − mínimo) / (máximo − mínimo). Se usa para calcular IDS y para escalar el acceso en la construcción de IFO. |
-| **Contigüidad Queen orden 2** | Definición de "vecino" en el análisis LISA. Orden 1: comparten borde o vértice. Orden 2: también incluye los vecinos de los vecinos. Se usa para suavizar el análisis en zonas pequeñas. |
+| **Contigüidad Queen acumulada hasta orden 2** | Definición de "vecino" en el análisis LISA. Orden 1: comparten borde o vértice. Acumulada hasta orden 2: las contiguas más los vecinos de estas. Se usa porque los radios del 2SFCA superan el tamaño de una zona censal. |
 | **999 permutaciones** | Número de rearreglos aleatorios de los datos usados para calcular el p-valor del Moran's I. El valor observado se compara con la distribución de 999 versiones aleatorias. Si solo 1 de 999 supera el valor real, p ≈ 0,001. |
 | **Accesibilidad potencial** | Lo que el modelo mide: la oferta de salud pública disponible en el entorno de una zona, sin considerar si la gente realmente va o no. Contraste con accesibilidad real (utilización efectiva). |
 | **Sustitución privada** | Fenómeno en que la red pública está ausente en un área porque la demanda es cubierta por el sector privado (ISAPRE). Explica las ZFD-B en comunas de alto ingreso. |
@@ -355,5 +355,5 @@ R: El parámetro `reduccion_max = 0.10` es la reducción máxima de IFO que el 2
 
 ---
 
-*Simulador online: https://simulador-zfd-jucq32bgktmgw82xeglshx.streamlit.app/*  
+*Simulador online: https://zfd-santiago.streamlit.app/*  
 *Repo: github.com/fernandoureta/simulador-zfd*

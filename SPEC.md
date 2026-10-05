@@ -1,7 +1,7 @@
 # Simulador Territorial ZFD — Especificación técnica
 
 **Repo:** github.com/fernandoureta/simulador-zfd  
-**URL:** https://simulador-zfd-jucq32bgktmgw82xeglshx.streamlit.app/  
+**URL:** https://zfd-santiago.streamlit.app/  
 **Última actualización:** 2026-07-16
 
 ---
@@ -72,12 +72,12 @@ N_cesfam = ceil(IDH / 0.10)   # reduccion_max primaria a distancia cero
 
 | Clúster | Zonas | Hab. ZFD | % ZFD |
 |---|---|---|---|
-| 1 | 108 | 379.148 | 32,2% |
-| 2 | 63 | 243.837 | 20,7% |
-| 3 | 37 | 131.163 | 11,1% |
-| 4 | 24 | 90.220 | 7,7% |
-| 5 | 21 | 87.282 | 7,4% |
-| **Total** | **310 zonas · 23 clústeres** | **1.178.472 hab.** | **top-3 = 64,0%** |
+| 1 | 128 | 437.863 | 30,7% |
+| 2 | 73 | 271.090 | 19,0% |
+| 3 | 43 | 199.023 | 14,0% |
+| 4 | 47 | 171.638 | 12,0% |
+| 5 | 43 | 153.249 | 10,7% |
+| **Total** | **383 zonas · 13 clústeres** | **1.425.983 hab.** | **top-3 = 63,7%** |
 
 ---
 

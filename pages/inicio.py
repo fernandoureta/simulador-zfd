@@ -205,7 +205,7 @@ st.markdown(
   <div class="zfd-kicker">Gran Santiago · Región Metropolitana · 2024</div>
   <div class="zfd-title">La Topografía de la Exclusión en Salud</div>
   <div class="zfd-sub">
-    <b>1.178.472 personas</b> viven donde la alta vulnerabilidad social coincide
+    <b>1.425.983 personas</b> viven donde la alta vulnerabilidad social coincide
     con acceso deficiente a la red pública de salud.
   </div>
 </div>
@@ -225,13 +225,15 @@ try:
     )
 
     # ── INDICADORES ───────────────────────────────────────────────────────────
-    n_zfd = int(zonas["tipo"].isin(["ZFD-A", "ZFD-B"]).sum())
+    es_zfd = zonas["tipo"].isin(["ZFD-A", "ZFD-B"])
+    n_zfd = int(es_zfd.sum())
+    pct_zfd = zonas.loc[es_zfd, "n_per"].sum() / zonas["n_per"].sum() * 100
     st.markdown(
         f"""
 <div class="stat-row">
   <div class="stat-box"><div class="stat-v">{miles(len(zonas))}</div><div class="stat-l">Zonas censales</div></div>
   <div class="stat-box"><div class="stat-v acento">{n_zfd}</div><div class="stat-l">Zonas de falla doble</div></div>
-  <div class="stat-box"><div class="stat-v acento">19,2%</div><div class="stat-l">Del Gran Santiago</div></div>
+  <div class="stat-box"><div class="stat-v acento">{dec(pct_zfd, 1)}%</div><div class="stat-l">Del Gran Santiago</div></div>
   <div class="stat-box"><div class="stat-v">{len(hospitales)} · {len(cesfam)}</div><div class="stat-l">Hospitales · CESFAM</div></div>
 </div>
 """,
@@ -385,7 +387,7 @@ with st.expander("Metodología"):
     st.markdown(
         """
 **IPSS v2 = IDS × IFO v2** — Índice de Presión sobre el Sistema de Salud
-**ZFD** = LISA HH (Moran's I = 0,3776 · p = 0,001) AND IDH > 0
+**ZFD** = LISA HH (Queen acumulada hasta orden 2 · Moran's I = 0,4425 · p = 0,001) AND IDH > 0
 **IDS** — vulnerabilidad social: hacinamiento, adultos ≥60, discapacidad, jefatura femenina
 **IFO v2** — accesibilidad 2SFCA con radio diferenciado · r(IDS, IFO) = −0,491
 Fuentes: INE Censo 2024 · DEIS MINSAL 2024
