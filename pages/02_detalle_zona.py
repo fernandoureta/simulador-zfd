@@ -8,9 +8,10 @@ import os
 
 st.title("🔍 Ficha de zona censal")
 
+import sim_2sfca as s2
+
 DATA_DIR  = os.path.join(os.path.dirname(__file__), "..", "data")
 B0, B1    = 0.9640, -1.0213
-RED_MAX   = 0.10   # reducción IFO de un CESFAM en su centroide exacto
 
 def dist_m(lat1, lon1, lat2, lon2):
     """Distancia aproximada en metros (error < 0.2% en Gran Santiago)."""
@@ -23,6 +24,11 @@ def cargar():
     zonas = gpd.read_parquet(os.path.join(DATA_DIR, "zonas.parquet"))
     estab = pd.read_parquet(os.path.join(DATA_DIR, "establecimientos.parquet"))
     return zonas, estab
+
+@st.cache_resource
+def modelo_2sfca():
+    z, e = cargar()
+    return s2.Modelo2SFCA(z, e)
 
 try:
     df, estab = cargar()
@@ -68,12 +74,20 @@ try:
         # ── Diagnóstico homeostático ─────────────────────────────────────────
         if tipo == "ZFD-A":
             idh_val = float(zona["IDH"])
-            cesfam_n = max(1, int(np.ceil(idh_val / RED_MAX)))
+            coma = lambda x: f"{x:+.3f}".replace(".", ",").replace("-", "−")
+            m2s = modelo_2sfca()
+            pos = int(df.index.get_loc(zona.name))
+            lineas = []
+            for g, nom in [("primaria", "CESFAM"), ("urgencia", "SAPU/SAR"), ("hospital", "Hospital")]:
+                r = s2.simular(df, m2s, g, pos, m2s.cap[g]["mediana"])
+                nuevo = float(r["idh_sim"][pos])
+                estado = "sale de la falla" if nuevo <= 0 else "sigue en falla"
+                lineas.append(f"- **{nom}**: IDH {coma(idh_val)} → {coma(nuevo)}, {estado}")
             st.error(
-                f"⚠️ **Zona de Falla Doble.** El sistema entrega **{idh_val:.3f} puntos menos "
-                f"de acceso** del que su tendencia predice.  \n"
-                f"Requiere **{cesfam_n} CESFAM** nuevos en esta zona para cruzar el umbral "
-                f"homeostático (ΔIFO = −{RED_MAX:.2f} por CESFAM a distancia cero)."
+                f"⚠️ **Zona de Falla Doble.** El sistema entrega **{f'{idh_val:.3f}'.replace('.', ',')} puntos "
+                f"menos de acceso** del que su tendencia predice.  \n"
+                "Con un establecimiento nuevo de capacidad mediana en el centro de esta zona "
+                "(2SFCA recalculado, como en el Simulador):\n\n" + "\n".join(lineas)
             )
         elif tipo == "ZFD-B":
             st.warning(
