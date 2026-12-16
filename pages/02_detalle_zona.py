@@ -19,19 +19,26 @@ def dist_m(lat1, lon1, lat2, lon2):
     dlon = (np.asarray(lon2) - lon1) * 111_320 * 0.832
     return np.sqrt(dlat**2 + dlon**2)
 
+def firma_datos():
+    """Tamaño y fecha de los archivos de datos. Va como argumento de las funciones con
+    caché: si los datos cambian, Streamlit no reutiliza resultados calculados con los viejos."""
+    rutas = [os.path.join(DATA_DIR, f) for f in ("zonas.parquet", "establecimientos.parquet")]
+    return tuple((os.path.getsize(r), os.path.getmtime(r)) for r in rutas)
+
 @st.cache_data
-def cargar():
+def cargar_datos(firma):
     zonas = gpd.read_parquet(os.path.join(DATA_DIR, "zonas.parquet"))
     estab = pd.read_parquet(os.path.join(DATA_DIR, "establecimientos.parquet"))
     return zonas, estab
 
 @st.cache_resource
-def modelo_2sfca():
-    z, e = cargar()
+def modelo_2sfca(firma):
+    z, e = cargar_datos(firma)
     return s2.Modelo2SFCA(z, e)
 
 try:
-    df, estab = cargar()
+    firma = firma_datos()
+    df, estab = cargar_datos(firma)
 
     # KPIs globales
     n_zfd    = int(df["tipo"].isin(["ZFD-A","ZFD-B"]).sum())
@@ -75,7 +82,7 @@ try:
         if tipo == "ZFD-A":
             idh_val = float(zona["IDH"])
             coma = lambda x: f"{x:+.3f}".replace(".", ",").replace("-", "−")
-            m2s = modelo_2sfca()
+            m2s = modelo_2sfca(firma)
             pos = int(df.index.get_loc(zona.name))
             lineas = []
             for g, nom in [("primaria", "CESFAM"), ("urgencia", "SAPU/SAR"), ("hospital", "Hospital")]:

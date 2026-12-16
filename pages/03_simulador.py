@@ -93,28 +93,35 @@ st.markdown(
 
 
 # ── Datos y modelo ───────────────────────────────────────────────────────────
+def firma_datos():
+    """Tamaño y fecha de los archivos de datos. Va como argumento de las funciones con
+    caché: si los datos cambian, Streamlit no reutiliza resultados calculados con los viejos."""
+    rutas = [os.path.join(DATA_DIR, f) for f in ("zonas.parquet", "establecimientos.parquet")]
+    return tuple((os.path.getsize(r), os.path.getmtime(r)) for r in rutas)
+
+
 @st.cache_data
-def cargar():
+def cargar_datos(firma):
     zonas = gpd.read_parquet(os.path.join(DATA_DIR, "zonas.parquet"))
     estab = pd.read_parquet(os.path.join(DATA_DIR, "establecimientos.parquet"))
     return zonas, estab
 
 
 @st.cache_resource
-def modelo_2sfca():
-    z, e = cargar()
+def modelo_2sfca(firma):
+    z, e = cargar_datos(firma)
     return s2.Modelo2SFCA(z, e)
 
 
 @st.cache_data
-def mejor_2sfca(grupo, comuna, capacidad):
-    z, _ = cargar()
-    return s2.mejor_ubicacion(z, modelo_2sfca(), grupo, comuna, capacidad)
+def mejor_2sfca(firma, grupo, comuna, capacidad):
+    z, _ = cargar_datos(firma)
+    return s2.mejor_ubicacion(z, modelo_2sfca(firma), grupo, comuna, capacidad)
 
 
 @st.cache_data
-def mejor_simple(comuna, radio, red_max):
-    z, _ = cargar()
+def mejor_simple(firma, comuna, radio, red_max):
+    z, _ = cargar_datos(firma)
     idx = sc.mejor_ubicacion(z, comuna, radio, red_max)
     return None if idx is None else int(z.index.get_loc(idx))
 
@@ -206,8 +213,9 @@ TOOLTIP_CSS = ("background:rgba(8,11,20,.94); color:#E2E8F0; border:1px solid rg
 
 
 try:
-    df, estab = cargar()
-    m2 = modelo_2sfca()
+    firma = firma_datos()
+    df, estab = cargar_datos(firma)
+    m2 = modelo_2sfca(firma)
     comunas = sorted(df.loc[df["tipo"] == "ZFD-A", "COMUNA"].dropna().unique())
 
     izq, der = st.columns([1, 1.9], gap="medium")
@@ -244,7 +252,7 @@ try:
 
     # ── Ubicación y cálculo ──────────────────────────────────────────────────
     pos_afect = int(df.index.get_loc(sc.zona_mas_afectada(df, comuna)))
-    pos_imp = mejor_2sfca(grupo, comuna, capacidad) if modelo == "2sfca" else mejor_simple(comuna, radio, red_max)
+    pos_imp = mejor_2sfca(firma, grupo, comuna, capacidad) if modelo == "2sfca" else mejor_simple(firma, comuna, radio, red_max)
     criterio = UBICACION[ubic_ui]
     sin_impacto = criterio == "impacto" and pos_imp is None
     pos_col = pos_imp if (criterio == "impacto" and pos_imp is not None) else pos_afect
